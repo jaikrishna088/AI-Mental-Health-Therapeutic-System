@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat — Calm Wellness</title>
+  <meta name="description" content="Talk to Calm — your empathetic mental wellness companion. Share how you feel and receive gentle, evidence-based support." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="nav-logo" href="index.html" aria-label="Calm home">
+        <div class="logo-icon" aria-hidden="true">🌿</div>
+        Calm
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="chatbot.html" class="active">Chat</a>
+        <a href="login.html" class="btn btn-outline" style="padding:9px 20px;font-size:14px;">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Chat Page ── -->
+  <main class="chat-page" id="main-content">
+    <div class="container" style="height:100%;">
+      <div class="chat-wrapper" role="main">
+
+        <!-- ── Chat Header ── -->
+        <div class="chat-header" role="banner">
+          <div class="chat-header-left">
+            <div class="chat-avatar" aria-hidden="true">🌿</div>
+            <div>
+              <div class="chat-name">Calm</div>
+              <div class="chat-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Here for you · Always listening
+              </div>
+            </div>
+          </div>
+          <button
+            class="crisis-alert-btn"
+            id="crisisBtn"
+            aria-label="Open crisis support"
+            data-crisis-open
+          >
+            🆘 Urgent Help?
+          </button>
+        </div>
+
+        <!-- ── Quick Reply Chips ── -->
+        <div class="quick-replies" id="quickReplies" role="group" aria-label="Quick reply options">
+          <button class="qr-chip" data-msg="I feel anxious and overwhelmed" aria-label="I feel anxious">😰 I feel anxious</button>
+          <button class="qr-chip" data-msg="I've been really stressed lately" aria-label="I'm stressed">😤 I'm stressed</button>
+          <button class="qr-chip" data-msg="I feel sad and don't know why" aria-label="I feel sad">😔 I feel sad</button>
+          <button class="qr-chip" data-msg="I feel lonely" aria-label="I feel lonely">💙 I feel lonely</button>
+          <button class="qr-chip" data-msg="I cannot sleep" aria-label="I can't sleep">😴 Can't sleep</button>
+          <button class="qr-chip" data-msg="Help me calm down with a breathing exercise" aria-label="Breathing exercise">🌬️ Breathing</button>
+          <button class="qr-chip" data-msg="Give me a grounding exercise" aria-label="Grounding technique">🌿 Grounding</button>
+          <button class="qr-chip" data-msg="I need motivation" aria-label="I need motivation">⚡ Motivation</button>
+          <button class="qr-chip" data-msg="I am not okay" aria-label="I'm not okay">🤍 Not okay</button>
+        </div>
+
+        <!-- ── Messages Area ── -->
+        <div
+          class="chat-messages"
+          id="chatMessages"
+          role="log"
+          aria-label="Chat conversation"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <!-- Welcome message (pre-rendered) -->
+          <div class="msg-row" role="article" aria-label="Message from Calm">
+            <div class="msg-av ai-av" aria-hidden="true">🌿</div>
+            <div class="msg-content">
+              <div class="emotion-badge" aria-label="welcome">🌿 welcome</div>
+              <div class="bubble ai-bubble">
+                Hi there, I'm <strong>Calm</strong> — your safe, caring companion for mental wellness. 💚<br><br>
+                This is a judgment-free space where you can share <em>anything</em> you're feeling. I'm here to listen, to understand, and to gently guide you.<br><br>
+                How are you feeling right now?
+              </div>
+              <span class="msg-time" aria-label="time">Just now</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Input Area ── -->
+        <div class="chat-input-area" role="form" aria-label="Message input">
+          <label for="chatInput" class="sr-only">Type your message</label>
+          <textarea
+            id="chatInput"
+            class="chat-input"
+            rows="1"
+            placeholder="How are you feeling today? Type anything…"
+            aria-label="Type your message"
+            autocomplete="off"
+            spellcheck="true"
+          ></textarea>
+          <button
+            id="sendBtn"
+            class="send-btn"
+            aria-label="Send message"
+            title="Send message"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 21L23 12 2 3v7l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+
+      </div><!-- /chat-wrapper -->
+    </div>
+  </main>
+
+  <!-- ── Crisis Overlay ── -->
+  <div class="crisis-overlay" id="crisisOverlay" role="dialog" aria-modal="true" aria-labelledby="crisisTitle">
+    <div class="crisis-card">
+      <div class="crisis-icon" aria-hidden="true">🆘</div>
+      <h2 id="crisisTitle">You Are Not Alone</h2>
+      <p>
+        If you're in crisis or having thoughts of self-harm, please reach out to a
+        real person right now. Help is available, and you deserve it.
+      </p>
+      <div class="crisis-lines">
+        <div class="crisis-line">📞 iCall India: <strong>9152987821</strong></div>
+        <div class="crisis-line">📞 Vandrevala Foundation: <strong>1860-2662-345</strong></div>
+        <div class="crisis-line">🚨 Emergency Services: <strong>112</strong></div>
+      </div>
+      <p style="font-size:13px;color:var(--clr-text-muted);margin-bottom:18px;line-height:1.6;">
+        You can also talk to someone you trust, or go to your nearest hospital.
+        You matter deeply. 💚
+      </p>
+      <button class="close-crisis-btn" id="closeCrisis" aria-label="Return to chat">
+        Return to Chat
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen-reader only utility class -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script src="script.js"></script>
+</body>
+</html>

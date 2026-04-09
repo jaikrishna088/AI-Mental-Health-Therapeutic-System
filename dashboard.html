@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Calm Wellness</title>
+  <meta name="description" content="Your personal mental wellness dashboard. Track your mood, access resources, and start a supportive chat." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="nav-logo" href="index.html" aria-label="Calm home">
+        <div class="logo-icon" aria-hidden="true">🌿</div>
+        Calm
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="chatbot.html">Chat</a>
+        <button
+          class="btn btn-outline"
+          style="padding:9px 20px;font-size:14px;"
+          onclick="localStorage.removeItem('calmUser'); window.location.href='login.html';"
+          aria-label="Sign out"
+        >
+          👋 Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Dashboard ── -->
+  <main class="dashboard-layout" id="main-content">
+    <div class="container">
+
+      <!-- Welcome Banner -->
+      <div class="dashboard-welcome" role="banner">
+        <div class="welcome-text">
+          <h1>
+            <span id="greeting">Good morning</span>,
+            <span id="welcomeName">Friend</span>! 👋
+          </h1>
+          <p>How are you feeling today? We're here for you, always. 💚</p>
+        </div>
+        <div class="welcome-emoji" aria-hidden="true">🌿</div>
+      </div>
+
+      <!-- Mood Tracker -->
+      <div class="mood-tracker-card" role="region" aria-labelledby="mood-heading">
+        <h2 class="mood-tracker-title" id="mood-heading">🌡️ Daily Mood Check-In</h2>
+        <p class="mood-tracker-sub">How are you feeling right now? Tap to let us know.</p>
+        <div class="mood-options" role="group" aria-label="Select your mood">
+          <button class="mood-option" data-mood="great" aria-label="Great" aria-pressed="false">
+            <span class="mood-emoji" aria-hidden="true">😄</span>
+            <span class="mood-label">Great</span>
+          </button>
+          <button class="mood-option" data-mood="good" aria-label="Good" aria-pressed="false">
+            <span class="mood-emoji" aria-hidden="true">🙂</span>
+            <span class="mood-label">Good</span>
+          </button>
+          <button class="mood-option" data-mood="okay" aria-label="Okay" aria-pressed="false">
+            <span class="mood-emoji" aria-hidden="true">😐</span>
+            <span class="mood-label">Okay</span>
+          </button>
+          <button class="mood-option" data-mood="low" aria-label="Low" aria-pressed="false">
+            <span class="mood-emoji" aria-hidden="true">😔</span>
+            <span class="mood-label">Low</span>
+          </button>
+          <button class="mood-option" data-mood="struggling" aria-label="Struggling" aria-pressed="false">
+            <span class="mood-emoji" aria-hidden="true">😢</span>
+            <span class="mood-label">Struggling</span>
+          </button>
+        </div>
+        <!-- Mood response message -->
+        <p
+          id="moodMessage"
+          style="margin-top:18px;font-size:16px;color:var(--clr-primary-dk);font-weight:600;opacity:0;transition:opacity 0.4s ease;"
+          aria-live="polite"
+        ></p>
+      </div>
+
+      <!-- Navigation Cards -->
+      <h2 class="dashboard-section-title">What would you like to do?</h2>
+      <div class="nav-cards-grid" role="navigation" aria-label="Dashboard navigation">
+
+        <!-- Chat -->
+        <a href="chatbot.html" class="nav-card" aria-label="Go to chatbot">
+          <div class="nav-card-icon icon-green" aria-hidden="true">💬</div>
+          <div class="nav-card-body">
+            <div class="nav-card-title">Talk to Calm</div>
+            <div class="nav-card-desc">Share how you feel. Get gentle, empathetic support instantly.</div>
+          </div>
+          <span class="nav-card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Resources -->
+        <a href="resources.html" class="nav-card" aria-label="Browse wellness resources">
+          <div class="nav-card-icon icon-blue" aria-hidden="true">📚</div>
+          <div class="nav-card-body">
+            <div class="nav-card-title">Wellness Resources</div>
+            <div class="nav-card-desc">Breathing guides, relaxation tips, and helpful articles.</div>
+          </div>
+          <span class="nav-card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Breathing Exercise -->
+        <button
+          class="nav-card"
+          style="text-align:left;cursor:pointer;border:2px solid var(--clr-border);"
+          id="breathingBtn"
+          aria-label="Start a breathing exercise"
+        >
+          <div class="nav-card-icon icon-purple" aria-hidden="true">🧘</div>
+          <div class="nav-card-body">
+            <div class="nav-card-title">Breathing Exercise</div>
+            <div class="nav-card-desc">Try a guided box breathing exercise to calm your mind right now.</div>
+          </div>
+          <span class="nav-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- Crisis Help -->
+        <button
+          class="nav-card"
+          style="text-align:left;cursor:pointer;border:2px solid var(--clr-border);"
+          data-crisis-open
+          aria-label="Get urgent crisis support"
+        >
+          <div class="nav-card-icon icon-orange" aria-hidden="true">🆘</div>
+          <div class="nav-card-body">
+            <div class="nav-card-title">Need Urgent Help?</div>
+            <div class="nav-card-desc">Crisis helplines and emergency contacts are one tap away.</div>
+          </div>
+          <span class="nav-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+      </div>
+
+      <!-- Daily Tip -->
+      <div class="info-strip" role="complementary" aria-label="Daily wellness tip">
+        <span class="icon" aria-hidden="true">💡</span>
+        <span id="dailyTip">Loading your daily tip…</span>
+      </div>
+
+      <!-- Breathing Modal (inline, shown/hidden) -->
+      <div
+        id="breathingPanel"
+        style="display:none;margin-top:28px;background:var(--clr-white);border:1px solid var(--clr-border);border-radius:var(--radius-lg);padding:36px 32px;text-align:center;box-shadow:var(--shadow-md);"
+        role="region"
+        aria-labelledby="breathing-title"
+        aria-live="polite"
+      >
+        <div style="font-size:64px;margin-bottom:12px;" id="breathingEmoji" aria-hidden="true">🌬️</div>
+        <h3 id="breathing-title" style="font-size:22px;font-weight:700;margin-bottom:8px;">Box Breathing</h3>
+        <p style="color:var(--clr-text-muted);font-size:16px;margin-bottom:24px;">
+          Follow along. Each round takes about 16 seconds. Do 4 rounds.
+        </p>
+        <div
+          id="breathingInstruction"
+          style="font-size:28px;font-weight:800;color:var(--clr-primary);margin-bottom:8px;"
+        >
+          Press Start to begin
+        </div>
+        <div
+          id="breathingCounter"
+          style="font-size:64px;font-weight:800;color:var(--clr-primary-dk);margin:8px 0 24px;min-height:72px;"
+        >
+          &nbsp;
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" id="breathingStart" aria-label="Start breathing exercise">▶ Start</button>
+          <button class="btn btn-outline" id="breathingClose" aria-label="Close breathing exercise">✕ Close</button>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo"><span aria-hidden="true">🌿</span> Calm</div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="chatbot.html">Chat</a>
+          <a href="login.html">Sign In</a>
+        </nav>
+      </div>
+      <p class="footer-copy">
+        ⚠️ Calm is a supportive tool, not a substitute for professional therapy.
+        Crisis line: iCall <strong>9152987821</strong> &nbsp;|&nbsp; © 2026 Calm Wellness Platform
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── Crisis Overlay ── -->
+  <div class="crisis-overlay" id="crisisOverlay" role="dialog" aria-modal="true" aria-labelledby="crisisTitle">
+    <div class="crisis-card">
+      <div class="crisis-icon" aria-hidden="true">🆘</div>
+      <h2 id="crisisTitle">You Are Not Alone</h2>
+      <p>If you're in crisis or having thoughts of self-harm, please reach out to a real person right now. Help is available.</p>
+      <div class="crisis-lines">
+        <div class="crisis-line">📞 iCall India: <strong>9152987821</strong></div>
+        <div class="crisis-line">📞 Vandrevala Foundation: <strong>1860-2662-345</strong></div>
+        <div class="crisis-line">🚨 Emergency Services: <strong>112</strong></div>
+      </div>
+      <p style="font-size:13px;color:var(--clr-text-muted);margin-bottom:16px;">
+        You can also talk to someone you trust, or go to your nearest hospital. You matter deeply. 💚
+      </p>
+      <button class="close-crisis-btn" id="closeCrisis" aria-label="Return to dashboard">Return to Calm</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── Daily Tips ── */
+    const tips = [
+      "💧 Drink a full glass of water right now. Hydration improves mood and focus.",
+      "🌞 Step outside for 5 minutes today. Sunlight is a natural mood booster.",
+      "📓 Write down 3 things you're grateful for. Gratitude rewires the brain for positivity.",
+      "🧘 Take 3 slow, deep breaths. Your nervous system will thank you.",
+      "📵 Take a 30-minute break from your phone today. Your mind needs screen-free rest.",
+      "🏃 Even a 10-minute walk can reduce anxiety and improve your mood significantly.",
+      "💬 Reach out to someone you care about today — a message, a call, a smile.",
+      "🌿 Spend a moment in nature. Even a plant on your desk or a view from a window helps.",
+      "😴 Aim for 7–8 hours of sleep tonight. Rest is not laziness — it's recovery.",
+      "🎵 Put on a song that helps you feel something good. Music is powerful medicine.",
+      "📖 Read for 10 minutes. It reduces stress by up to 68%, studies show.",
+      "🤲 Do something kind for someone today — helping others genuinely helps us too.",
+    ];
+    const tipEl = document.getElementById('dailyTip');
+    if (tipEl) {
+      const idx = new Date().getDate() % tips.length;
+      tipEl.textContent = tips[idx];
+    }
+
+    /* ── Breathing Exercise ── */
+    (function () {
+      const btn   = document.getElementById('breathingBtn');
+      const panel = document.getElementById('breathingPanel');
+      const startBtn = document.getElementById('breathingStart');
+      const closeBtn = document.getElementById('breathingClose');
+      const instrEl  = document.getElementById('breathingInstruction');
+      const countEl  = document.getElementById('breathingCounter');
+      const emojiEl  = document.getElementById('breathingEmoji');
+
+      let timer = null;
+      let running = false;
+
+      btn.addEventListener('click', () => {
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      closeBtn.addEventListener('click', () => {
+        stopBreathing();
+        panel.style.display = 'none';
+      });
+
+      startBtn.addEventListener('click', () => {
+        if (running) { stopBreathing(); return; }
+        runBreathing();
+      });
+
+      function runBreathing() {
+        running = true;
+        startBtn.textContent = '⏹ Stop';
+
+        const phases = [
+          { label: 'Breathe In…',  emoji: '🫁', duration: 4 },
+          { label: 'Hold…',        emoji: '⏸️', duration: 4 },
+          { label: 'Breathe Out…', emoji: '💨', duration: 4 },
+          { label: 'Hold…',        emoji: '⏸️', duration: 4 },
+        ];
+
+        let phaseIdx = 0;
+        let secondsLeft = phases[0].duration;
+
+        function tick() {
+          if (!running) return;
+          const phase = phases[phaseIdx];
+          instrEl.textContent = phase.label;
+          emojiEl.textContent  = phase.emoji;
+          countEl.textContent  = secondsLeft;
+
+          secondsLeft--;
+          if (secondsLeft < 0) {
+            phaseIdx = (phaseIdx + 1) % phases.length;
+            secondsLeft = phases[phaseIdx].duration;
+          }
+
+          timer = setTimeout(tick, 1000);
+        }
+
+        tick();
+      }
+
+      function stopBreathing() {
+        running = false;
+        clearTimeout(timer);
+        startBtn.textContent = '▶ Start';
+        instrEl.textContent = 'Press Start to begin';
+        countEl.innerHTML = '&nbsp;';
+        emojiEl.textContent = '🌬️';
+      }
+    })();
+  </script>
+</body>
+</html>

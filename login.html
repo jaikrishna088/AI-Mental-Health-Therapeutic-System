@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Calm Wellness</title>
+  <meta name="description" content="Sign in to your Calm mental wellness account." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="nav-logo" href="index.html" aria-label="Calm home">
+        <div class="logo-icon" aria-hidden="true">🌿</div>
+        Calm
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="chatbot.html">Chat</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Auth Page ── -->
+  <main class="auth-page" id="main-content">
+    <div class="auth-card" role="main">
+
+      <!-- Logo -->
+      <div class="auth-logo">
+        <span aria-hidden="true">🌿</span> Calm
+      </div>
+
+      <!-- Title -->
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-sub">Sign in to your safe space. We're glad you're here. 💚</p>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate aria-label="Sign in form">
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="emailInput">📧 Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon" aria-hidden="true">✉️</span>
+            <input
+              class="form-input"
+              type="email"
+              id="emailInput"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="passInput">🔒 Password</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon" aria-hidden="true">🔑</span>
+            <input
+              class="form-input"
+              type="password"
+              id="passInput"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+            />
+          </div>
+        </div>
+
+        <!-- Remember me + forgot -->
+        <div class="form-action-row">
+          <label class="form-check">
+            <input type="checkbox" id="rememberMe" name="remember" />
+            Remember me
+          </label>
+          <a href="#" class="forgot-link" id="forgotLink">Forgot Password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          🌿 Sign In to Calm
+        </button>
+
+      </form>
+
+      <div class="auth-divider">or</div>
+
+      <!-- Guest Access -->
+      <a href="chatbot.html" class="btn btn-outline btn-block" style="justify-content:center;margin-bottom:16px;">
+        💬 Continue as Guest
+      </a>
+
+      <!-- Register -->
+      <p class="auth-bottom">
+        New here? <a href="#" id="registerLink">Create a free account</a>
+      </p>
+
+      <!-- Info note -->
+      <p style="text-align:center;font-size:13px;color:var(--clr-text-muted);margin-top:20px;line-height:1.6;">
+        🔒 Your privacy is protected. No data leaves your device.<br>
+        This is a supportive tool, not medical advice.
+      </p>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer style="text-align:center;padding:20px;font-size:13px;color:var(--clr-text-muted);">
+    If you're in crisis, please call iCall: <strong>9152987821</strong> &nbsp;|&nbsp; © 2026 Calm
+  </footer>
+
+  <!-- ── Crisis Overlay ── -->
+  <div class="crisis-overlay" id="crisisOverlay" role="dialog" aria-modal="true" aria-labelledby="crisisTitle">
+    <div class="crisis-card">
+      <div class="crisis-icon" aria-hidden="true">🆘</div>
+      <h2 id="crisisTitle">You Are Not Alone</h2>
+      <p>If you're in crisis or having thoughts of self-harm, please reach out for help right now.</p>
+      <div class="crisis-lines">
+        <div class="crisis-line">📞 iCall India: <strong>9152987821</strong></div>
+        <div class="crisis-line">📞 Vandrevala Foundation: <strong>1860-2662-345</strong></div>
+        <div class="crisis-line">🚨 Emergency Services: <strong>112</strong></div>
+      </div>
+      <button class="close-crisis-btn" id="closeCrisis" aria-label="Return to page">Return to Calm</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
